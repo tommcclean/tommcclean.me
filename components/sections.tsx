@@ -279,7 +279,7 @@ export function Career() {
         <SectionHead
           id="career"
           shell="git log --career --oneline"
-          title={`${yearsInTech} years on the web as a platform.`}
+          title={`${yearsInTech} years of building for the web.`}
           command="tommcclean career"
         />
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
