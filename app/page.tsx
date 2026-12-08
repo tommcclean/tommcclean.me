@@ -1,31 +1,24 @@
-import Header from '@/components/Header';
-import Hero from '@/components/Hero';
-import Stats from '@/components/Stats';
-import About from '@/components/About';
-import Experience from '@/components/Experience';
-import Projects from '@/components/Projects';
-import Books from '@/components/Books';
-import Certifications from '@/components/Certifications';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import ScrollProgress from '@/components/ScrollProgress';
+import ArtMotion from '@/components/ArtMotion';
+import { Apps, Career, Contact, Footer, Header, Hero, Projects, Readme, Stats } from '@/components/sections';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <ScrollProgress />
+    <>
+      <a href="#apps" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-term focus:px-4 focus:py-3 focus:text-ink">
+        Skip to content
+      </a>
       <Header />
-      <main className="pb-16 md:pb-0">
+      <main>
         <Hero />
         <Stats />
-        <About />
-        <Experience />
+        <Apps />
         <Projects />
-        <Books />
-        <Certifications />
+        <Career />
+        <Readme />
         <Contact />
       </main>
       <Footer />
-    </div>
+      <ArtMotion />
+    </>
   );
 }

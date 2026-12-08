@@ -1,42 +1,52 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import ReduxProvider from "@/components/ReduxProvider";
+import type { Metadata, Viewport } from 'next';
+import { JetBrains_Mono } from 'next/font/google';
+import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["300", "400", "500", "600", "700", "800"],
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  weight: ['400', '500', '700', '800'],
+  display: 'swap',
 });
 
+const description =
+  'Thomas McClean: Technology Manager at Just Eat Takeaway, software engineer, and maker of liveworkspace, real-time apps for working together.';
+
 export const metadata: Metadata = {
-  title: "Thomas William McClean :: Home",
-  description: "Welcome to my personal website",
+  metadataBase: new URL('https://tommcclean.me'),
+  title: 'Thomas McClean: Manager. Engineer. Maker.',
+  description,
+  openGraph: {
+    title: 'Thomas McClean: Manager. Engineer. Maker.',
+    description,
+    url: 'https://tommcclean.me',
+    siteName: 'tommcclean.me',
+    images: [{ url: '/images/avatar.jpg', width: 800, height: 800, alt: 'Thomas McClean' }],
+    type: 'profile',
+  },
+  twitter: { card: 'summary', title: 'Thomas McClean', description },
   icons: {
     icon: [
       { url: '/favicon.ico' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      { rel: 'android-chrome-192x192', url: '/android-chrome-192x192.png' },
-      { rel: 'android-chrome-512x512', url: '/android-chrome-512x512.png' },
-    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
+  manifest: '/site.webmanifest',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#0c0f0c',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${jakarta.variable} font-sans antialiased`}>
-        <ReduxProvider>{children}</ReduxProvider>
+    <html lang="en-GB" className={mono.variable}>
+      <body className="font-mono antialiased">
+        <div className="backdrop" aria-hidden />
+        {children}
       </body>
     </html>
   );

@@ -1,79 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ink: #0c0f0c;
+  --color-panel: #0f1410;
+  --color-panel-2: #121813;
+  --color-line: #27302a;
+  --color-fg: #d4d4d4;
+  --color-muted: #8a948c;
+  --color-term: #34d399;
+  --color-term-soft: #d1fae5;
+  --color-amber: #fbbf24;
+  --color-sky: #38bdf8;
+  --color-rose: #fb7185;
 }
 
+/* Rem-based sizes grow a little on very wide screens and never drop under 16px on phones. */
 html {
+  font-size: clamp(16px, 0.3vw + 12px, 20px);
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-ink);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-jakarta), sans-serif;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
 }
 
-@keyframes bounce-once {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+::selection {
+  background: #34d39955;
+  color: #fff;
 }
 
-.animate-bounce-once {
-  animation: bounce-once 0.6s ease-in-out;
+/* The page's backdrop: a faint grid with a green glow, fixed so it fills any width. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(52, 211, 153, 0.12), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 30%, rgba(56, 189, 248, 0.07), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    var(--color-ink);
 }
 
-@keyframes blob-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(20px, -15px) scale(1.05); }
-  66% { transform: translate(-10px, 20px) scale(0.97); }
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-.animate-blob {
-  animation: blob-drift 12s ease-in-out infinite;
+.cursor-block {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 0.08em;
+  vertical-align: -0.12em;
+  background: var(--color-term);
+  animation: blink 1.05s steps(1) infinite;
 }
 
-.animate-blob-delay {
-  animation: blob-drift 15s ease-in-out infinite reverse;
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.term-line {
+  animation: rise 0.25s ease-out both;
 }
 
-.dot-grid {
-  background-image: radial-gradient(circle, #cbd5e1 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.term-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #27302a transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  .dot-grid {
-    background-image: radial-gradient(circle, #334155 1.5px, transparent 1.5px);
-  }
-}
+/* The app illustrations' quiet motion. */
+@keyframes dash { to { stroke-dashoffset: -18; } }
+@keyframes float-a { 0%, 100% { translate: 0 0; } 50% { translate: -14px -8px; } }
+@keyframes float-b { 0%, 100% { translate: 0 0; } 50% { translate: 12px -6px; } }
+@keyframes slide-card { 0%, 15% { translate: -98px -10px; } 45%, 85% { translate: 0 0; } 100% { translate: -98px -10px; } }
+@keyframes grow { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+@keyframes spin-slow { to { rotate: 360deg; } }
+@keyframes pulse-ring { 0% { opacity: 0.9; scale: 0.8; } 100% { opacity: 0; scale: 1.5; } }
+@keyframes eq { 0%, 100% { scale: 1 0.5; } 50% { scale: 1 1.4; } }
 
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.4; }
-  70% { transform: scale(1.12); opacity: 0; }
-  100% { transform: scale(1.12); opacity: 0; }
-}
+.app-art .dash-flow { animation: dash 1.2s linear infinite; }
+.app-art .float-a { animation: float-a 6s ease-in-out infinite; }
+.app-art .float-b { animation: float-b 7s ease-in-out infinite; }
+.app-art .slide-card { animation: slide-card 7s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.app-art .caret { animation: blink 1s steps(1) infinite; }
+.app-art .grow-bar { transform-box: fill-box; transform-origin: bottom; animation: grow 1.6s ease-in-out infinite alternate; }
+.app-art .spin-slow { animation: spin-slow 18s linear infinite; }
+.app-art .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulse-ring 1.8s ease-out infinite; }
+.app-art .eq { transform-box: fill-box; transform-origin: center; animation: eq 0.9s ease-in-out infinite; }
+.app-art .eq-2 { animation-delay: 0.2s; }
+.app-art .eq-3 { animation-delay: 0.4s; }
+.app-art:not([data-active]) * { animation-play-state: paused; }
 
-.animate-pulse-ring {
-  animation: pulse-ring 2.5s ease-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor-block, .rise, .term-line, .app-art * { animation: none !important; }
 }

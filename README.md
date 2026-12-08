@@ -1,6 +1,6 @@
 # Personal Website
 
-A modern personal website built with Next.js, TypeScript, and Redux Toolkit.
+Thomas McClean's personal website: a static Next.js site styled as a terminal, with a working `tommcclean` CLI in the hero.
 
 ## Features
 
@@ -8,8 +8,6 @@ A modern personal website built with Next.js, TypeScript, and Redux Toolkit.
 - 📦 **Static Site Generation** - Fully static export for fast, CDN-friendly deployment
 - 🔷 **TypeScript** for type safety
 - 🎨 **Tailwind CSS** for styling
-- 🔄 **Redux Toolkit** for state management
-- 🌓 **System theme** support (follows OS preference)
 - 📱 **Responsive design**
 
 ## Getting Started
@@ -50,92 +48,33 @@ The project is configured to ignore ESLint errors during builds to prevent deplo
 ## Project Structure
 
 ```
-├── app/                    # Next.js app directory
-│   ├── layout.tsx         # Root layout with Redux provider
-│   ├── page.tsx           # Home page
-│   └── globals.css        # Global styles
-├── components/            # React components
-│   ├── Header.tsx        # Navigation header
-│   ├── Hero.tsx          # Hero section
-│   ├── About.tsx         # About section
-│   ├── Experience.tsx    # Experience section
-│   ├── Projects.tsx      # Projects showcase
-│   ├── Books.tsx         # Books section
-│   ├── Certifications.tsx # Certifications section
-│   ├── Contact.tsx       # Contact section
-│   ├── ReduxProvider.tsx # Redux store provider
-│   └── ThemeProvider.tsx # Theme management
-├── lib/                  # Utilities and Redux setup
-│   ├── store.ts          # Redux store configuration
-│   ├── hooks.ts          # Typed Redux hooks
-│   └── slices/           # Redux slices
-│       ├── userSlice.ts       # User info state management
-│       ├── socialSlice.ts     # Social media links
-│       ├── aboutSlice.ts       # About section content
-│       ├── experienceSlice.ts  # Experience/jobs data
-│       ├── projectsSlice.ts    # Projects data
-│       ├── booksSlice.ts       # Books data
-│       ├── certificationsSlice.ts # Certifications data
-│       ├── contactSlice.ts     # Contact section content
-│       └── navigationSlice.ts  # Navigation menu items
-└── public/               # Static assets
+├── app/
+│   ├── layout.tsx        # Fonts, metadata, page backdrop
+│   ├── page.tsx          # The one page, section by section
+│   └── globals.css       # Theme colours and global styles
+├── components/
+│   ├── sections.tsx      # Header, hero, apps, projects, career, readme, contact, footer
+│   └── Terminal.tsx      # The interactive terminal in the hero
+├── lib/
+│   ├── content.ts        # Every word the site shows
+│   └── commands.tsx      # The `tommcclean` CLI's commands
+└── public/               # Images and icons
 ```
 
-## Redux Setup
+## Editing
 
-The project uses Redux Toolkit for state management. The store is configured in `lib/store.ts` and includes:
+- **Copy:** change `lib/content.ts`. The page and the terminal both read from it.
+- **A new command:** add it to the `commands` list in `lib/commands.tsx`; `tommcclean --help` and Tab completion pick it up.
+- **A new liveworkspace app:** add it to `apps` in `lib/content.ts`.
 
-- **User Slice**: Stores user information (name, title, bio, location, profile picture)
-- **Social Slice**: Stores social media links (LinkedIn, GitHub, Twitter)
-- **About Slice**: Stores about section content (paragraphs, skills, hobbies)
-- **Experience Slice**: Stores work experience/jobs data
-- **Projects Slice**: Stores projects data
-- **Books Slice**: Stores books data
-- **Certifications Slice**: Stores certifications and credentials
-- **Contact Slice**: Stores contact section content
-- **Navigation Slice**: Stores navigation menu items
+## The terminal
 
-### Using Redux in Components
-
-```typescript
-import { useAppSelector, useAppDispatch } from '@/lib/hooks';
-import { updateUser } from '@/lib/slices/userSlice';
-
-function MyComponent() {
-  const user = useAppSelector((state) => state.user);
-  const dispatch = useAppDispatch();
-  
-  return (
-    <div>
-      <p>{user.name}</p>
-      <button onClick={() => dispatch(updateUser({ name: 'New Name' }))}>
-        Update Name
-      </button>
-    </div>
-  );
-}
-```
-
-## Customization
-
-### Update User Information
-
-Edit `lib/slices/userSlice.ts` to update your personal information, or dispatch the `updateUser` action from any component.
-
-### Add New Redux Slices
-
-1. Create a new slice in `lib/slices/`
-2. Add it to the store in `lib/store.ts`
-3. Use typed hooks from `lib/hooks.ts` in your components
-
-### Styling
-
-The project uses Tailwind CSS. Modify `app/globals.css` for global styles, or use Tailwind classes directly in components.
+Try `tommcclean --help`, `tommcclean hello-world`, `tommcclean apps`, `tommcclean open diagram` or `tommcclean goto career`.
+Tab completes, the arrow keys walk history, Ctrl+L clears and `/` focuses the prompt from anywhere on the page.
 
 ## Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs)
-- [Redux Toolkit Documentation](https://redux-toolkit.js.org/)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 
 ## Deploy on Vercel
