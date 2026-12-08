@@ -176,6 +176,23 @@ export const education = [
 ];
 
 export const stack: Record<string, string[]> = {
+  liveworkspace: [
+    'Cloudflare Workers',
+    'Durable Objects',
+    'WebSockets',
+    'D1',
+    'KV',
+    'Workers AI',
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind',
+    'Zod',
+    'MCP',
+    'Vitest',
+    'Playwright',
+    'pnpm + Turborepo',
+  ],
   edge: ['Cloudflare Workers', 'Cloudflare Pages', 'D1'],
   web: ['TypeScript', 'React', 'Next.js', 'Vue', 'Nuxt', 'Tailwind'],
   cloud: ['AWS', 'EKS', 'Lambda', 'GitHub Actions'],

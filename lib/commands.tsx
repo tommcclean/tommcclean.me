@@ -9,6 +9,8 @@ export type CommandContext = {
   goto: (section: string) => boolean;
   open: (url: string) => void;
   clear: () => void;
+  /** Leaves full screen; false when the terminal was not full screen. */
+  exit: () => boolean;
   history: string[];
 };
 
@@ -264,6 +266,7 @@ export const COMPLETIONS = [
   'tommcclean open github',
   ...SECTIONS.map((s) => `tommcclean goto ${s}`),
   'clear',
+  'exit',
   'history',
 ];
 
@@ -344,6 +347,7 @@ export function runCommand(line: string, ctx: CommandContext): CommandResult {
       return <div className="text-rose">thomas is not in the sudoers file. This incident will be reported.</div>;
     case 'exit':
     case 'logout':
+      if (ctx.exit()) return null;
       return <div>There is no escape. Try tommcclean contact instead.</div>;
     case 'rm':
       return <div className="text-rose">Nice try.</div>;
