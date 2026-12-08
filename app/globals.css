@@ -113,3 +113,11 @@ body {
   html { scroll-behavior: auto; }
   .cursor-block, .rise, .term-line, .app-art * { animation: none !important; }
 }
+
+/* The terminal growing to fill the screen. */
+@keyframes term-full-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.term-full { animation: term-full-in 180ms ease-out; box-shadow: 0 0 0 100vmax rgba(5, 8, 6, 0.94); }
+@media (prefers-reduced-motion: reduce) { .term-full { animation: none; } }
