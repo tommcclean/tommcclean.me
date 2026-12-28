@@ -235,7 +235,7 @@ export function Projects() {
           intro="Each one started as something I wanted to exist, and turned into something other people use too."
           command="tommcclean projects"
         />
-        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {projects.map((p) => (
             <a
               key={p.id}

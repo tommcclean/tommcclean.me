@@ -13,13 +13,13 @@ const description =
   'Thomas McClean: Technology Manager at Just Eat Takeaway, software engineer, and maker of liveworkspace, real-time apps for working together.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tommcclean.me'),
+  metadataBase: new URL('https://www.tommcclean.me'),
   title: 'Thomas McClean: Manager. Engineer. Maker.',
   description,
   openGraph: {
     title: 'Thomas McClean: Manager. Engineer. Maker.',
     description,
-    url: 'https://tommcclean.me',
+    url: 'https://www.tommcclean.me',
     siteName: 'tommcclean.me',
     images: [{ url: '/images/avatar.jpg', width: 800, height: 800, alt: 'Thomas McClean' }],
     type: 'profile',

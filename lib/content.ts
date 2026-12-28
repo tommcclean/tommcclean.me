@@ -135,6 +135,14 @@ export const projects = [
     image: '/images/animalcrossingportal.png',
     url: 'https://www.animalcrossingportal.com',
   },
+  {
+    id: 'flip7-scoreboard',
+    title: 'Flip 7 Scoreboard',
+    description: 'A scoreboard for family games of Flip 7. Count up hands, race to 200, and it works offline.',
+    tags: ['JavaScript', 'PWA', 'Cloudflare Pages'],
+    image: '/images/flip7.png',
+    url: 'https://flip7.tommcclean.me',
+  },
 ];
 
 export const career = [
