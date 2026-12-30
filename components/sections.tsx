@@ -242,9 +242,9 @@ export function Projects() {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-term"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-term md:last:odd:col-span-2 md:last:odd:flex-row"
             >
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-panel-2">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-panel-2 md:group-last:group-odd:w-1/2 md:group-last:group-odd:border-r md:group-last:group-odd:border-b-0">
                 <Image
                   src={p.image}
                   alt={`${p.title} screenshot`}

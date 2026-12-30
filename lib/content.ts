@@ -143,6 +143,14 @@ export const projects = [
     image: '/images/flip7.png',
     url: 'https://flip7.tommcclean.me',
   },
+  {
+    id: 'buzzed',
+    title: 'Buzzed',
+    description: 'A quiz night in your browser. Build a quiz, put it on the TV, and turn every phone into a buzzer.',
+    tags: ['Next.js', 'PWA', 'Cloudflare Pages'],
+    image: '/images/buzzed.png',
+    url: 'https://buzzed.tommcclean.me',
+  },
 ];
 
 export const career = [
