@@ -141,7 +141,7 @@ const commands: Command[] = [
         return (
           <div>
             <Muted>usage:</Muted> tommcclean open &lt;name&gt;{' '}
-            <Muted>(diagram, planner, documents, design, huddle, knowledge, workspace, battleblox, flip7, linkedin, github…)</Muted>
+            <Muted>(diagram, planner, documents, design, huddle, knowledge, workspace, battleblox, flip7, buzzed, linkedin, github…)</Muted>
           </div>
         );
       }
@@ -263,6 +263,7 @@ export const COMPLETIONS = [
   ...apps.map((a) => `tommcclean open ${a.name}`),
   'tommcclean open battleblox',
   'tommcclean open flip7',
+  'tommcclean open buzzed',
   'tommcclean open linkedin',
   'tommcclean open github',
   ...SECTIONS.map((s) => `tommcclean goto ${s}`),
